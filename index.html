@@ -103,7 +103,6 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
     <a href="#place">המקום</a>
     <a href="#contact">יצירת קשר</a>
   </nav>
-  <a class="btn-line" href="https://wa.me/972523145608" data-wa="tour" target="_blank" rel="noopener">תיאום סיור היכרות<span class="sr"> בוואטסאפ (נפתח בחלון חדש)</span></a>
 </header>
 
 <main id="main" tabindex="-1">
@@ -120,7 +119,6 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
     <div class="hero-copy">
       <p class="label up" lang="en">KINNERET INNOVATION CENTER</p>
       <h1 id="h-hero" class="up">הפעילות הבאה<br>שלכם מתחילה<br><strong>במקום אחר.</strong></h1>
-      <p class="lead up2">ימי הנהלה, אוף‑סייט, ימי צוות ואירועי חברה – בפארק ההייטק היחיד על שפת הכנרת.</p>
       <div class="actions up2">
         <a class="btn" href="https://wa.me/972523145608" data-wa="quote" target="_blank" rel="noopener">בדקו תאריכים וקבלו הצעה<span class="sr"> בוואטסאפ (נפתח בחלון חדש)</span></a>
         <a class="ulink" href="tel:+972523145608" data-tel><span class="sr">טלפון: </span><span dir="ltr" data-phone-text>052-314-5608</span></a>
@@ -129,30 +127,25 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
 
   </section>
 
-  <section class="form-section" id="form" aria-labelledby="h-form">
-    <h2 id="h-form" class="h-form">השאירו פרטים, <b>ונחזור אליכם.</b></h2>
+  <section class="form-section form-section--top" id="form" aria-labelledby="h-form">
+    <h2 id="h-form" class="h-form">השאירו פרטים, <b>ונחזור אליכם</b></h2>
     <!-- נשלח ל-office@kic.co.il דרך FormSubmit (הכתובת מוגדרת ב-js/config.js → FORM_ENDPOINT).
          בלי JS הטופס נשלח רגיל (action) עם ולידציה מובנית של הדפדפן. -->
-    <form class="lead-form" id="leadForm" action="https://formsubmit.co/office@kic.co.il" method="POST" accept-charset="UTF-8">
+    <form class="lead-form" id="leadForm" data-form-location="top" action="https://formsubmit.co/office@kic.co.il" method="POST" accept-charset="UTF-8">
       <div class="field">
-        <label for="f-name">שם מלא <span class="req">(חובה)</span></label>
-        <input id="f-name" name="שם מלא" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f-name-err">
+        <label class="sr" for="f-name">שם מלא (חובה)</label>
+        <input id="f-name" placeholder="שם מלא" name="שם מלא" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f-name-err">
         <p class="err" id="f-name-err" hidden></p>
       </div>
       <div class="field">
-        <label for="f-phone">טלפון <span class="req">(חובה)</span></label>
-        <input id="f-phone" name="טלפון" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" dir="ltr" aria-describedby="f-phone-err">
+        <label class="sr" for="f-phone">טלפון (חובה)</label>
+        <input id="f-phone" placeholder="טלפון" name="טלפון" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" dir="ltr" aria-describedby="f-phone-err">
         <p class="err" id="f-phone-err" hidden></p>
       </div>
       <div class="field">
-        <label for="f-email">דוא״ל <span class="req">(חובה)</span></label>
-        <input id="f-email" name="דוא״ל" type="email" autocomplete="email" required maxlength="120" dir="ltr" aria-describedby="f-email-err">
+        <label class="sr" for="f-email">דוא״ל (חובה)</label>
+        <input id="f-email" placeholder="דוא״ל" name="דוא״ל" type="email" autocomplete="email" required maxlength="120" dir="ltr" aria-describedby="f-email-err">
         <p class="err" id="f-email-err" hidden></p>
-      </div>
-      <div class="field field--msg">
-        <label for="f-msg">הודעה</label>
-        <input id="f-msg" name="הודעה" type="text" maxlength="2000" aria-describedby="f-msg-err">
-        <p class="err" id="f-msg-err" hidden></p>
       </div>
       <!-- מלכודת ספאם: בוטים ממלאים, אנשים לא רואים -->
       <div class="hp" aria-hidden="true"><label for="f-hp">לא למילוי</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
@@ -168,15 +161,18 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
 
   <section class="place" id="place" aria-labelledby="h-place">
     <div class="place-head">
-      <h2 id="h-place" class="h-place"><b>פארק ההייטק של הצפון.</b></h2>
+      <div class="place-intro">
+        <h2 id="h-place" class="h-place"><b>פארק ההייטק של הצפון.</b></h2>
+        <p class="place-lead">ימי הנהלה, סדנאות, ימי צוות ואירועי חברה<br>בפארק הייטק על שפת הכנרת</p>
+      </div>
       <div class="slats" aria-hidden="true"><span style="width:120px"></span><span style="width:70px"></span><span style="width:150px"></span><span style="width:95px"></span></div>
     </div>
     <div class="pano">
       <img class="pano-building" src="assets/img/kic-building-1200.webp" srcset="assets/img/kic-building-480.webp 480w, assets/img/kic-building-800.webp 800w, assets/img/kic-building-1200.webp 1200w, assets/img/kic-building-1600.webp 1600w, assets/img/kic-building-2000.webp 2000w" sizes="100vw" width="2000" height="1379" alt="בניין מרכז החדשנות כנרת עם הקיר הירוק והלוגו של KIC, מואר בשעת דמדומים ומוקף עצי דקל" loading="lazy" decoding="async">
       <ul class="values">
-        <li><p class="t">מול הכנרת</p><p class="d">נוף פתוח למים ולגולן מחללי הפארק.</p></li>
-        <li><p class="t">אקוסיסטם חי</p><p class="d">סטארטאפים, מעבדות ואקדמיה – וחיבורים אמיתיים.</p></li>
-        <li><p class="t">מרחבים מתקדמים</p><p class="d">אופן ספייס, Green House וחדרי ישיבות.</p></li>
+        <li><p class="t">מול הכנרת</p></li>
+        <li><p class="t">אקוסיסטם חי</p></li>
+        <li><p class="t">מרחבים מתקדמים</p></li>
       </ul>
     </div>
     <a class="more-link" href="https://www.kinneretinnovation.com/he/kic-park" data-link="KIC_SITE" target="_blank" rel="noopener"><span>לפרטים נוספים על מרכז החדשנות כנרת</span> <span aria-hidden="true">←</span><span class="sr"> (נפתח בחלון חדש)</span></a>
@@ -194,7 +190,6 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
         <div class="row-body">
           <div class="row-title"><span class="t" id="row-t-0">ימי הנהלה ואסטרטגיה</span></div>
           <div class="row-more" id="more-0" role="region" aria-labelledby="row-t-0">
-            <p>יש החלטות שכדאי לקבל מחוץ למשרד. חדרי ישיבות מתקדמים, אירוח מקצועי וחשיפה לעולם של חדשנות ותעשייה – מול הכנרת.</p>
             <ul class="tags" aria-label="מרחבים"><li>חדר גולן</li><li>חדר המאירים</li><li>אירוח מקצועי</li></ul>
             <div class="row-actions"><a class="btn" href="https://wa.me/972523145608" data-wa-activity="ימי הנהלה ואסטרטגיה" target="_blank" rel="noopener">שריינו יום הנהלה <span aria-hidden="true">←</span><span class="sr"> בוואטסאפ (נפתח בחלון חדש)</span></a></div>
           </div>
@@ -207,7 +202,6 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
         <div class="row-body">
           <div class="row-title"><span class="t" id="row-t-1">ימי עבודה מחוץ למשרד</span></div>
           <div class="row-more" id="more-1" role="region" aria-labelledby="row-t-1" hidden>
-            <p>לפעמים צריך לשנות סביבה כדי לחשוב אחרת. מרחבי עבודה, חדרי ישיבות, סדנאות ותוכן מקצועי בתוך אקוסיסטם חי.</p>
             <ul class="tags" aria-label="מרחבים"><li lang="en">Green House</li><li>חדרי ישיבות</li><li>סדנאות</li></ul>
             <div class="row-actions"><a class="btn" href="https://wa.me/972523145608" data-wa-activity="ימי עבודה מחוץ למשרד" target="_blank" rel="noopener">בדקו תאריכים <span aria-hidden="true">←</span><span class="sr"> לימי עבודה מחוץ למשרד בוואטסאפ (נפתח בחלון חדש)</span></a></div>
           </div>
@@ -220,7 +214,6 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
         <div class="row-body">
           <div class="row-title"><span class="t" id="row-t-2">ימי צוות וגיבוש</span></div>
           <div class="row-more" id="more-2" role="region" aria-labelledby="row-t-2" hidden>
-            <p>יום שמחבר בין אנשים, רעיונות וחוויות: מרחבים מתקדמים, פעילויות משותפות, תוכן מעשיר ואפשרות לשלב חוויה בכנרת.</p>
             <ul class="tags" aria-label="מרחבים"><li>אופן ספייס</li><li lang="en">Green House</li><li>פעילות בכנרת</li></ul>
             <div class="row-actions"><a class="btn" href="https://wa.me/972523145608" data-wa-activity="ימי צוות וגיבוש" target="_blank" rel="noopener">בדקו תאריכים <span aria-hidden="true">←</span><span class="sr"> לימי צוות וגיבוש בוואטסאפ (נפתח בחלון חדש)</span></a></div>
           </div>
@@ -233,7 +226,6 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
         <div class="row-body">
           <div class="row-title"><span class="t" id="row-t-3">אירועי חברה, כנסים והשקות</span></div>
           <div class="row-more" id="more-3" role="region" aria-labelledby="row-t-3" hidden>
-            <p>חללי אירועים, תשתיות טכנולוגיות, מיתוג, אירוח ותוכן – כי אצלנו כל אירוע מקבל ערך נוסף.</p>
             <ul class="tags" aria-label="מרחבים"><li>אופן ספייס</li><li>מסכי לובי</li><li>מיתוג ואירוח</li></ul>
             <div class="row-actions">
               <a class="btn" href="https://wa.me/972523145608" data-wa-activity="אירועי חברה, כנסים והשקות" target="_blank" rel="noopener">ספרו לנו על האירוע <span aria-hidden="true">←</span><span class="sr"> בוואטסאפ (נפתח בחלון חדש)</span></a>
@@ -243,12 +235,12 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
       </div>
 
     </div>
-    <a class="more-link more-link--formats" href="https://www.kinneretinnovation.com/he" data-link="VISITOR_CENTER_URL" target="_blank" rel="noopener"><span>רוצים להוסיף תוכן? הרצאות וסיורים במרכז המבקרים</span> <span aria-hidden="true">←</span><span class="sr"> (נפתח בחלון חדש)</span></a>
+    <a class="more-link more-link--formats" href="assets/_2026%20ביקור%20במרכז%20חדשנות%20כנרת%20-%20תפריט%20תוכן%20מלא.pdf" target="_blank" rel="noopener"><span><strong>רוצים להוסיף תוכן? הרצאות וסיורים במרכז המבקרים</strong></span> <span aria-hidden="true">←</span><span class="sr"> (נפתח בחלון חדש)</span></a>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="h-contact">
     <div>
-      <h2 id="h-contact" class="h-contact">בואו לראות<br><b>את הנוף בעצמכם.</b></h2>
+      <h2 id="h-contact" class="h-contact">בואו<br><b>לראות את הנוף מקרוב.</b></h2>
       <div class="contact-links">
         <a class="btn" href="https://wa.me/972523145608" data-wa="contact" target="_blank" rel="noopener">וואטסאפ<span class="sr"> (נפתח בחלון חדש)</span></a>
         <a class="ulink" href="tel:+972523145608" data-tel><span class="sr">טלפון: </span><span dir="ltr" data-phone-text>052-314-5608</span></a>
@@ -256,6 +248,37 @@ if(p.fs||p.spacing||p.font)h.setAttribute('data-flow','');}catch(e){}})();
       </div>
     </div>
     <div class="bars" aria-hidden="true"><span style="width:360px"></span><span style="width:240px"></span><span style="width:420px"></span><span style="width:300px"></span></div>
+  </section>
+
+  <section class="form-section form-section--end" id="form-end" aria-label="השאירו פרטים – תחתית העמוד">
+    <h2 id="h-form2" class="h-form">השאירו <b>פרטים</b></h2>
+    <p class="form-sub">ונחזור אליכם עם כל המידע · כל השדות חובה</p>
+    <form class="lead-form" id="leadForm2" data-form-location="bottom" action="https://formsubmit.co/office@kic.co.il" method="POST" accept-charset="UTF-8">
+      <div class="field">
+        <label class="sr" for="f2-name">שם מלא (חובה)</label>
+        <input id="f2-name" placeholder="שם מלא" name="שם מלא" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f2-name-err">
+        <p class="err" id="f2-name-err" hidden></p>
+      </div>
+      <div class="field">
+        <label class="sr" for="f2-phone">טלפון (חובה)</label>
+        <input id="f2-phone" placeholder="טלפון" name="טלפון" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" dir="ltr" aria-describedby="f2-phone-err">
+        <p class="err" id="f2-phone-err" hidden></p>
+      </div>
+      <div class="field">
+        <label class="sr" for="f2-email">דוא״ל (חובה)</label>
+        <input id="f2-email" placeholder="דוא״ל" name="דוא״ל" type="email" autocomplete="email" required maxlength="120" dir="ltr" aria-describedby="f2-email-err">
+        <p class="err" id="f2-email-err" hidden></p>
+      </div>
+      <!-- מלכודת ספאם: בוטים ממלאים, אנשים לא רואים -->
+      <div class="hp" aria-hidden="true"><label for="f2-hp">לא למילוי</label><input id="f2-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="_subject" value="פנייה מעמוד הנחיתה – פארק KIC">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="form-actions">
+        <button class="btn" type="submit" id="f2-submit">שליחה</button>
+        <p class="form-status" id="form-status2" role="status" aria-live="polite"></p>
+      </div>
+    </form>
   </section>
 </main>
 

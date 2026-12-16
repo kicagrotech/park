@@ -116,12 +116,13 @@
     }
   }
 
-  /* ---------- טופס יצירת קשר: ולידציה ושליחה ---------- */
-  var form = doc.getElementById('leadForm');
-  if (form) {
+  /* ---------- טפסי יצירת קשר (למעלה ולמטה בעמוד): ולידציה ושליחה ---------- */
+  // כל טופס עצמאי. מזהי השדות: f-name / f2-name וכו' – הכלל נבחר לפי הסיומת (name / phone / email)
+  Array.prototype.forEach.call(doc.querySelectorAll('form.lead-form'), function (form) {
     form.setAttribute('novalidate', ''); // עם JS – ולידציה שלנו (נגישה, בעברית); בלי JS – של הדפדפן
-    var status = doc.getElementById('form-status');
-    var submitBtn = doc.getElementById('f-submit');
+    var status = form.querySelector('.form-status');
+    var submitBtn = form.querySelector('[type="submit"]');
+    var where = form.getAttribute('data-form-location') || 'contact';
     var normPhone = function (v) {
       var d = v.replace(/[\s\-().]/g, '');
       if (/^\+972/.test(d)) d = '0' + d.slice(4);
@@ -131,12 +132,16 @@
     // נייד/VoIP: 05X/07X + 7 ספרות · קווי: 02/03/04/08/09 + 7 ספרות
     var phoneOk = function (v) { return /^0(?:5\d|7\d)\d{7}$|^0[23489]\d{7}$/.test(normPhone(v)); };
     var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
-    var rules = {
-      'f-name': function (v) { return !v ? 'נא למלא שם מלא' : v.length < 2 ? 'השם קצר מדי' : ''; },
-      'f-phone': function (v) { return !v ? 'נא למלא מספר טלפון' : !phoneOk(v) ? 'מספר הטלפון אינו תקין (לדוגמה: 052-1234567)' : ''; },
-      'f-email': function (v) { return !v ? 'נא למלא כתובת דוא״ל' : !emailOk(v) ? 'כתובת הדוא״ל אינה תקינה (לדוגמה: name@company.co.il)' : ''; },
-      'f-msg': function (v) { return v.length > 2000 ? 'ההודעה ארוכה מדי (עד 2000 תווים)' : ''; }
+    var kinds = {
+      name: function (v) { return !v ? 'נא למלא שם מלא' : v.length < 2 ? 'השם קצר מדי' : ''; },
+      phone: function (v) { return !v ? 'נא למלא מספר טלפון' : !phoneOk(v) ? 'מספר הטלפון אינו תקין (לדוגמה: 052-1234567)' : ''; },
+      email: function (v) { return !v ? 'נא למלא כתובת דוא״ל' : !emailOk(v) ? 'כתובת הדוא״ל אינה תקינה (לדוגמה: name@company.co.il)' : ''; }
     };
+    var rules = {};
+    Array.prototype.forEach.call(form.querySelectorAll('input[id]'), function (el) {
+      var k = el.id.replace(/^f[0-9]*-/, '');
+      if (kinds[k]) rules[el.id] = kinds[k];
+    });
     var tried = false;
     var check = function (id) {
       var el = doc.getElementById(id), err = doc.getElementById(id + '-err');
@@ -191,7 +196,7 @@
       }).then(function () {
         form.reset();
         tried = false;
-        track('generate_lead', { form: 'contact' });
+        track('generate_lead', { form: 'contact', location: where });
         status.className = 'form-status is-ok';
         status.textContent = 'תודה! הפנייה נשלחה, ונחזור אליכם בהקדם.';
       }).catch(function (err) {
@@ -209,7 +214,7 @@
         submitBtn.textContent = 'שליחה';
       });
     });
-  }
+  });
 
   /* ---------- קווי הנחושת בגלילה ---------- */
   var slats = doc.querySelector('.slats');
